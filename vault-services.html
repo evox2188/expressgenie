@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault Services | Express Genie Logistics USA</title>
+  <meta name="description" content="Express Genie Logistics Vault Services — high-security U.S. custodial storage, independent assay verification, inheritance safekeeping, and real-time vault deposit tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-vault">
+  <!-- 1. Top Sitewide Alert Bar (#001996) -->
+  <div class="sitewide-alert" id="sitewideAlert" role="region" aria-label="Service notice">
+    <div class="container alert-inner">
+      <p class="alert-text">
+        Express Genie Vault Services &mdash; Verified U.S. bonded custody, independent assay certification, and armored release nationwide.
+        <button type="button" class="alert-link" data-action="modal:contact">Contact Vault Desk</button>
+      </p>
+      <button type="button" class="alert-close" id="closeAlertBtn" aria-label="Dismiss alert">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Floating Dual-Tier White Header -->
+  <div class="header-anchor" id="headerAnchor">
+    <header class="site-header" id="siteHeader">
+      <div class="header-top">
+        <div class="header-top-inner">
+          <a href="index.html" class="brand-logo" aria-label="Express Genie Logistics Home">
+            <svg class="brand-mark" width="32" height="24" viewBox="0 0 36 26" fill="none" aria-hidden="true">
+              <path d="M2 22L10.5 4H17.5L9 22H2Z" fill="#001996"/>
+              <path d="M12.5 22L21 4H26.5L18 22H12.5Z" fill="#e00000"/>
+              <path d="M22.5 16.5L28.5 4H34.5L28.5 16.5H22.5Z" fill="#001996"/>
+              <path d="M20.5 22L22.2 18.4H29.5L27.8 22H20.5Z" fill="#e00000"/>
+            </svg>
+            <span class="brand-wordmark">
+              <span class="wordmark-main">Express Genie</span>
+              <span class="wordmark-sub">LOGISTICS USA</span>
+            </span>
+          </a>
+
+          <div class="header-utilities">
+            <button type="button" class="util-link" data-action="chat:open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V15.5C20 16.33 19.33 17 18.5 17H9L4.8 20.3C4.4 20.6 4 20.32 4 19.82V5.5Z" stroke="#00a9ce" stroke-width="1.8"/>
+                <path d="M8 9H16M8 12.5H13.5" stroke="#00a9ce" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Chat</span>
+            </button>
+            <button type="button" class="util-link" data-action="modal:locations">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C12 21 18.5 15.1 18.5 9.8C18.5 6.04 15.59 3 12 3C8.41 3 5.5 6.04 5.5 9.8C5.5 15.1 12 21 12 21Z" stroke="#00a9ce" stroke-width="1.8"/>
+                <circle cx="12" cy="9.5" r="2.4" stroke="#00a9ce" stroke-width="1.8"/>
+              </svg>
+              <span>Locations</span>
+            </button>
+            <a href="index.html#trackSection" class="util-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="#00a9ce" stroke-width="1.8"/>
+                <path d="M12 7.5V12L15 14" stroke="#00a9ce" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Track a Shipment</span>
+            </a>
+            <button type="button" class="util-link" data-action="modal:register">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8.2" r="3.4" stroke="#00a9ce" stroke-width="1.8"/>
+                <path d="M5.5 19.2C6.4 15.9 8.9 14.2 12 14.2C15.1 14.2 17.6 15.9 18.5 19.2" stroke="#00a9ce" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Register</span>
+            </button>
+            <button type="button" class="btn-login-sm" data-action="modal:login">Login</button>
+            <button type="button" class="lang-toggle" id="langToggle" title="Toggle U.S. region / Spanish support">ES</button>
+          </div>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 6H21M3 12H21M3 18H21" stroke="#001996" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-bottom" id="headerBottom">
+        <div class="header-bottom-inner">
+          <a href="index.html" class="logo-small" aria-label="Express Genie Home">
+            <svg width="30" height="22" viewBox="0 0 36 26" fill="none" aria-hidden="true">
+              <path d="M2 22L10.5 4H17.5L9 22H2Z" fill="#001996"/>
+              <path d="M12.5 22L21 4H26.5L18 22H12.5Z" fill="#e00000"/>
+              <path d="M22.5 16.5L28.5 4H34.5L28.5 16.5H22.5Z" fill="#001996"/>
+              <path d="M20.5 22L22.2 18.4H29.5L27.8 22H20.5Z" fill="#e00000"/>
+            </svg>
+          </a>
+
+          <nav class="main-nav" aria-label="Primary navigation">
+            <button type="button" class="nav-trigger" data-menu="shipping" aria-expanded="false">
+              <span>Shipping</span>
+              <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="nav-trigger" data-menu="tracking" aria-expanded="false">
+              <span>Tracking</span>
+              <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="nav-trigger is-current-nav" data-menu="services" aria-expanded="false">
+              <span>Services</span>
+              <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="nav-trigger" data-menu="resources" aria-expanded="false">
+              <span>Resources &amp; Support</span>
+              <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.2L6 7.8L9.5 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </nav>
+
+          <button type="button" class="search-toggle-btn" id="searchToggleBtn" aria-label="Open search form" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="#001996" stroke-width="2.2"/>
+              <path d="M16 16L20.5 20.5" stroke="#001996" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="header-search-panel" id="headerSearchPanel" hidden>
+          <div class="search-input-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="#001996" stroke-width="2"/>
+              <path d="M16 16L20.5 20.5" stroke="#001996" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="siteSearchInput" placeholder="What are you looking for? (e.g., vault services, tracking, rates, Atlanta HQ)" autocomplete="off" />
+            <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Close search">&times;</button>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div class="mega-menu-panel" id="megaMenuPanel" hidden>
+          <div class="mega-menu-grid" id="megaMenuGrid"></div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-sheet" role="dialog" aria-label="Mobile menu">
+      <div class="mobile-drawer-head">
+        <span class="wordmark-main">Express Genie</span>
+        <button type="button" class="modal-close-x" id="mobileDrawerClose" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="mobile-drawer-body">
+        <div class="mobile-util-grid">
+          <button type="button" class="btn-primary-blue" data-action="modal:login">Login</button>
+          <button type="button" class="btn-outline-blue" data-action="modal:register">Register</button>
+        </div>
+        <div class="mobile-nav-links">
+          <button type="button" data-action="nav:index.html">Home</button>
+          <button type="button" data-action="nav:vault-services.html">Vault Services</button>
+          <button type="button" data-action="modal:shipNow">Ship Now</button>
+          <button type="button" data-action="modal:estimate">Get an Estimate</button>
+          <button type="button" data-action="modal:locations">U.S. Hub Locations</button>
+          <button type="button" data-action="modal:contact">Contact Us</button>
+          <button type="button" data-action="chat:open">Live Support Chat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Vault Services Hero Banner -->
+    <section class="vault-hero-section" aria-label="Express Genie Vault Services">
+      <img
+        class="vault-hero-bg"
+        src="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&fit=crop&w=1600&q=80"
+        alt="Express Genie Logistics high-security U.S. custodial vault and logistics center"
+      />
+      <div class="vault-hero-scrim" aria-hidden="true"></div>
+      <div class="container vault-hero-content">
+        <div class="vault-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>&rsaquo;</span>
+          <span>Services</span>
+          <span>&rsaquo;</span>
+          <strong>Vault Services</strong>
+        </div>
+        <span class="pill-yellow vault-eyebrow">High-Security U.S. Custodial Division</span>
+        <h1>Express Genie Vault Services</h1>
+        <p class="vault-hero-lead">
+          Dedicated Class-III bonded custodial vaulting in the United States for precious metals, investment-grade gemstones, inheritance holdings, and high-value commercial consignments&mdash;backed by independent assay certification, 24/7 biometric surveillance, and insured armored transport.
+        </p>
+      </div>
+    </section>
+
+    <!-- Overlapping Vault Tracking & Verification Module (mirrors homepage tracking bar) -->
+    <section class="track-module-section" id="vaultTrackSection" aria-label="Vault deposit verification and tracking">
+      <div class="container">
+        <div class="track-module-card">
+          <!-- Left Half: 4px #e00000 top accent -->
+          <div class="track-half track-left">
+            <label for="vaultTrackingInput" class="track-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L19 6V12C19 16.5 15.8 19.7 12 21C8.2 19.7 5 16.5 5 12V6L12 3Z" stroke="#001996" stroke-width="1.9" stroke-linejoin="round"/>
+                <rect x="9.5" y="11" width="5" height="4.2" rx="0.8" fill="#001996"/>
+                <path d="M10.5 11V9.6C10.5 8.8 11.2 8.2 12 8.2C12.8 8.2 13.5 8.8 13.5 9.6V11" stroke="#001996" stroke-width="1.6"/>
+              </svg>
+              <span>Verify &amp; track a vault deposit:</span>
+            </label>
+            <form class="track-form" id="vaultTrackForm">
+              <input
+                type="text"
+                id="vaultTrackingInput"
+                class="track-input"
+                placeholder="Enter your vault reference number"
+                aria-label="Express Genie vault reference number"
+              />
+              <button type="submit" class="btn-primary-blue track-submit">Verify Vault</button>
+            </form>
+            <div class="track-sub-row">
+              <span class="vault-helper-note">Real-time verification of depositor custody status, assay certificate, valuation, and fee schedule.</span>
+            </div>
+          </div>
+
+          <!-- Right Half: 4px #001996 top accent, 3 vertical-divider columns -->
+          <div class="track-half track-right">
+            <a href="index.html#trackSection" class="quick-action-col">
+              <svg class="qa-icon" width="44" height="40" viewBox="0 0 44 42" fill="none" aria-hidden="true">
+                <circle cx="22" cy="21" r="14" stroke="#001996" stroke-width="3.2"/>
+                <path d="M22 13V21L27.5 24" stroke="#001996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="qa-label">Track Shipment</span>
+            </a>
+
+            <button type="button" class="quick-action-col" data-action="modal:contact">
+              <svg class="qa-icon" width="46" height="40" viewBox="0 0 48 42" fill="none" aria-hidden="true">
+                <path d="M24 5L38 10.5V21C38 29.2 31.8 34.8 24 37C16.2 34.8 10 29.2 10 21V10.5L24 5Z" fill="#001996"/>
+                <path d="M18.5 21.2L22.2 24.8L30 17" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="qa-label">Vault Desk</span>
+            </button>
+
+            <button type="button" class="quick-action-col" data-action="chat:open">
+              <svg class="qa-icon" width="46" height="40" viewBox="0 0 48 42" fill="none" aria-hidden="true">
+                <path d="M8 9C8 7.34 9.34 6 11 6H37C38.66 6 40 7.34 40 9V27C40 28.66 38.66 30 37 30H18L9.6 36.2C8.95 36.7 8 36.23 8 35.4V9Z" fill="#001996"/>
+                <path d="M15 15H33M15 21.5H27" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+              <span class="qa-label">Live Vault Chat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live On-Page Vault Verification Dossier Panel -->
+    <section class="vault-result-section" id="vaultResultSection" hidden aria-live="polite">
+      <div class="container">
+        <div class="vault-result-shell" id="vaultResultContainer"></div>
+      </div>
+    </section>
+
+    <!-- Vault Service Message & Custodial Pillars -->
+    <section class="vault-message-section" aria-label="About Express Genie Vault Services">
+      <div class="container">
+        <div class="vault-message-banner">
+          <div class="vault-message-text">
+            <h2>Institutional-Grade Asset Protection Across the United States</h2>
+            <p>
+              Whether safeguarding multi-generational inheritance holdings, bullion, investment diamonds, or time-sensitive escrow commodities, <strong>Express Genie Logistics Ltd.</strong> operates independent, fully audited vaulting facilities engineered for absolute chain-of-custody transparency.
+            </p>
+            <p>
+              Every deposit receives a unique vault reference number, sealed tamper-evident packaging, third-party purity/assay certification, and on-demand verification through our online Vault Portal or 24/7 Live Support Chat. When you are ready for domestic or international delivery, our armored logistics team coordinates seamless door-to-door release.
+            </p>
+          </div>
+          <div class="vault-message-highlights">
+            <div class="vault-stat-card">
+              <strong>Class-III UL Rated</strong>
+              <span>Biometric access control, seismic sensors, and 24/7 armed facility response</span>
+            </div>
+            <div class="vault-stat-card">
+              <strong>Independent Assay</strong>
+              <span>Certified purity verification, documented valuations, and estate-ready custody records</span>
+            </div>
+            <div class="vault-stat-card">
+              <strong>Insured Release</strong>
+              <span>Direct bonded transfer from our Atlanta HQ and U.S. hubs to verified beneficiaries</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="resources-grid vault-pillars-grid">
+          <article class="promo-card vault-pillar-card">
+            <h3 class="promo-title">Precious Metals &amp; Gemstones</h3>
+            <p class="promo-desc">
+              Segregated allocated storage for gold bullion, certified diamonds, and rare stones with recorded carat weight, fineness grades, and periodic mark-to-market valuation dates.
+            </p>
+            <button type="button" class="btn-yellow" data-action="modal:contact">Schedule Custody Intake</button>
+          </article>
+
+          <article class="promo-card vault-pillar-card">
+            <h3 class="promo-title">Inheritance &amp; Estate Safekeeping</h3>
+            <p class="promo-desc">
+              Designated next-of-kin verification, clear maturity timelines, and compliant U.S. documentation workflows ensuring smooth beneficiary clearance and fee reconciliation.
+            </p>
+            <button type="button" class="btn-yellow" data-action="modal:contact">Speak with Estate Desk</button>
+          </article>
+
+          <article class="promo-card vault-pillar-card">
+            <h3 class="promo-title">Armored Release &amp; Transit</h3>
+            <p class="promo-desc">
+              Transition assets seamlessly from long-term vault custody into Express Genie insured armored ground or Next-Day Air charter delivery across all 50 states and global corridors.
+            </p>
+            <button type="button" class="btn-yellow" data-action="modal:estimate">Estimate Armored Transit</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Vault Consultation CTA Banner (#001996) -->
+    <section class="business-cta-banner" aria-label="Vault Custody Consultation">
+      <div class="container business-cta-inner">
+        <h2>Need Assistance With a Vault Deposit or Release?</h2>
+        <p>
+          Speak directly with our Atlanta Headquarters Vault Custody Desk at <strong>765-271-4273</strong> or email <strong>info@express-genie.com</strong> for clearance, fee settlement, or armored dispatch.
+        </p>
+        <button type="button" class="btn-yellow" data-action="modal:contact">Contact Vault Desk</button>
+      </div>
+    </section>
+
+    <!-- Legal Disclaimer Strip -->
+    <section class="legal-strip" aria-label="Vault custody notice">
+      <div class="container">
+        <p>
+          *Custodial vault storage, assay verification, and armored release services are provided by Express Genie Logistics Ltd. subject to identity verification, settlement of applicable monthly custody fees, and U.S. regulatory compliance. See the
+          <button type="button" class="inline-blue-link" data-action="article:terms-service">Express Genie Logistics Terms and Conditions of Service</button>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column White Footer + #001996 Copyright Bar -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-top-row">
+          <div class="footer-support-col">
+            <p class="footer-support-heading">
+              Need customer support?
+              <button type="button" class="support-contact-link" data-action="modal:contact">
+                <span class="chev">&rsaquo;</span> Contact us
+              </button>
+            </p>
+            <p class="footer-contact-details">
+              Tel: <a href="tel:7652714273">765-271-4273</a>
+              <span class="contact-sep">&bull;</span>
+              Email: <a href="mailto:info@express-genie.com">info@express-genie.com</a>
+            </p>
+            <hr class="footer-divider" />
+          </div>
+
+          <div class="footer-social-col">
+            <p class="footer-col-label">Connect with us:</p>
+            <div class="social-icon-row">
+              <a href="#linkedin" class="social-badge social-in" aria-label="Express Genie on LinkedIn" data-action="toast:Opening Express Genie Logistics LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+              </a>
+              <a href="#x" class="social-badge social-x" aria-label="Express Genie on X" data-action="toast:Opening Express Genie Logistics X">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#facebook" class="social-badge social-fb" aria-label="Express Genie on Facebook" data-action="toast:Opening Express Genie Logistics Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg>
+              </a>
+              <a href="#instagram" class="social-badge social-ig" aria-label="Express Genie on Instagram" data-action="toast:Opening Express Genie Logistics Instagram">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="#youtube" class="social-badge social-yt" aria-label="Express Genie on YouTube" data-action="toast:Opening Express Genie Logistics YouTube">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.95C18.15 5.6 12 5.6 12 5.6s-6.15 0-7.86.45A2.75 2.75 0 0 0 2.2 8.001 28.9 28.9 0 0 0 1.75 12c0 1.35.15 2.7.45 3.999a2.75 2.75 0 0 0 1.94 1.95c1.71.45 7.86.45 7.86.45s6.15 0 7.86-.45a2.75 2.75 0 0 0 1.94-1.95c.3-1.299.45-2.649.45-3.999s-.15-2.7-.45-3.999ZM10 15V9l5.2 3-5.2 3Z"/></svg>
+              </a>
+            </div>
+            <button type="button" class="btn-yellow footer-newsletter-btn" data-action="modal:newsletter">Subscribe to newsletter</button>
+          </div>
+        </div>
+
+        <div class="footer-links-row">
+          <div class="footer-links-left">
+            <div class="footer-nav-columns">
+              <div class="footer-col">
+                <h3>About Express Genie</h3>
+                <ul>
+                  <li><button type="button" data-action="nav:index.html">Homepage</button></li>
+                  <li><button type="button" data-action="article:featured-news">Corporate Information</button></li>
+                  <li><button type="button" data-action="article:terms-service">Legal &amp; Site Information</button></li>
+                  <li><button type="button" data-action="article:terms-service">Shipping &amp; Vault Policies</button></li>
+                  <li><button type="button" data-action="modal:contact">Atlanta Headquarters</button></li>
+                </ul>
+              </div>
+
+              <div class="footer-col footer-col-wide">
+                <h3>Quick Links</h3>
+                <div class="quick-links-subgrid">
+                  <ul>
+                    <li><button type="button" data-action="nav:vault-services.html">Vault Services</button></li>
+                    <li><button type="button" data-action="nav:index.html#trackSection">Shipment Tracking</button></li>
+                    <li><button type="button" data-action="modal:estimate">U.S. Rate Estimator</button></li>
+                    <li><button type="button" data-action="modal:locations">U.S. Hub Locations</button></li>
+                  </ul>
+                  <ul>
+                    <li><button type="button" data-action="modal:payBill">Pay an Invoice</button></li>
+                    <li><button type="button" data-action="modal:businessAccount">Business Accounts</button></li>
+                    <li><button type="button" data-action="modal:contact">Contact Vault Desk</button></li>
+                    <li><button type="button" data-action="article:holiday-schedule">U.S. Holiday Schedule</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-brand-anchor">
+              <a href="index.html" class="brand-logo" aria-label="Express Genie Logistics Home">
+                <svg class="brand-mark" width="32" height="24" viewBox="0 0 36 26" fill="none" aria-hidden="true">
+                  <path d="M2 22L10.5 4H17.5L9 22H2Z" fill="#001996"/>
+                  <path d="M12.5 22L21 4H26.5L18 22H12.5Z" fill="#e00000"/>
+                  <path d="M22.5 16.5L28.5 4H34.5L28.5 16.5H22.5Z" fill="#001996"/>
+                  <path d="M20.5 22L22.2 18.4H29.5L27.8 22H20.5Z" fill="#e00000"/>
+                </svg>
+                <span class="brand-wordmark">
+                  <span class="wordmark-main">Express Genie</span>
+                  <span class="wordmark-sub">LOGISTICS USA</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-badges-col">
+            <div class="footer-cert-block">
+              <h3>Custody Certification</h3>
+              <div class="cert-oval-badge" aria-label="C-TPAT Tier III &amp; UL Class-III Vault Certified">
+                <span class="cert-top">U.S. C-TPAT Tier III</span>
+                <span class="cert-main">VAULT GUARD</span>
+                <span class="cert-sub">Verified U.S. Bonded Custody</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-bar">
+      <div class="container">
+        <p>
+          Copyright &copy; 2027 Express Genie Logistics Ltd. (USA). All rights reserved.
+          <button type="button" data-action="modal:login">Employee Login</button>
+          <span class="pipe">|</span>
+          <button type="button" data-action="article:terms-service">Terms and Conditions of Service</button>
+          <span class="pipe">|</span>
+          <button type="button" data-action="modal:contact">Contact Us</button>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Floating Chat FAB (#001996) -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Open Express Genie Support Chat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V15.5C20 16.33 19.33 17 18.5 17H9L4.8 20.3C4.4 20.6 4 20.32 4 19.82V5.5Z" fill="#ffffff"/>
+      <path d="M8 9H16M8 12.5H13.5" stroke="#001996" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Interactive Live Chat Support Drawer (Shipments + Vault Verification) -->
+  <aside class="chat-drawer" id="chatDrawer" hidden aria-label="Express Genie Virtual Assistant">
+    <div class="chat-drawer-header">
+      <div>
+        <strong>Express Genie Support</strong>
+        <span class="chat-status-dot">U.S. Dispatch &amp; Vault Desk &bull; 765-271-4273 &bull; info@express-genie.com</span>
+      </div>
+      <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-bubble chat-bot">
+        Welcome to Express Genie Vault Services &amp; Logistics! Enter your vault reference number to verify custody details, or enter a shipment tracking number for live delivery updates.
+      </div>
+    </div>
+    <div class="chat-quick-prompts">
+      <button type="button" class="chat-chip" data-chat-prompt="Verify a vault">Verify a vault</button>
+      <button type="button" class="chat-chip" data-chat-prompt="Track a shipment">Track a shipment</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What are your U.S. hub hours?">Hub hours</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Enter vault ref # or tracking #..." autocomplete="off" />
+      <button type="submit" class="btn-primary-blue">Send</button>
+    </form>
+  </aside>
+
+  <!-- Shared Modals -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close-x" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
